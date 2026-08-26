@@ -9,10 +9,18 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "deepagents>=0.7.8",
-    "langchain>=1.3.16",
+    "langchain[openai]>=1.3.16",
     "langchain-anthropic>=1.6.1",
     "langchain-google-genai>=4.3.5",
     "langchain-openai>=1.6.0",
+    "langchain-text-splitters>=1.1.2",
+    "requests>=2.34.2",
+    "numpy>=2.5.2",
+    "langchain-community>=0.4.2",
+    "pypdf>=6.16.2",
+    "beautifulsoup4>=4.15.0",
+    "tqdm>=4.70.0",
+    "unstructured>=0.27.1",
 ]
 
 [project.scripts]
@@ -21,3 +29,8 @@ rag = "rag:main"
 [build-system]
 requires = ["uv_build>=0.12.0,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.workspace]
+members = [
+    "src/docs-rag-agent",
+]

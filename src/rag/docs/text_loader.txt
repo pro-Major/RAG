@@ -1,0 +1,26 @@
+Types of Document Loaders
+Depending upon the types of data sources, we have different classes to load documents. For example PDF, word, CSV files, web pages, etc. But these classes share a common working pattern.
+
+LangChain operates on Document objects, which are simple data structures containing:
+
+page_content: The text content of the document.
+metadata: Optional metadata such as file name, source, page number, etc.
+Text Loader
+TextLoader class is used to load text files with plain text. These files have .txt extension. Below is an example of how to load a text file using TextLoader
+
+from langchain_community.document_loaders import TextLoader
+
+loader = TextLoader("AI_Introduction.txt")
+documents = loader.load()
+
+print(f"Type of Documents: {type(documents)}")
+print(f"Type of Document in Documents: {type(documents[0])}")
+print(f"Number of Documents: {len(documents)}")
+
+print(f"Actual Data:\n{documents[0].page_content}\n
+
+First we create an object of TextLoader classes, passing the path of text file. We call .load method on this object that returns list of document objects. The number of Document objects created depends on the amount of the data file containing. Here, since data is less only one document object is present in the list.
+
+Each Document object consists of actual data in page_content and metadata in metadata .
+
+Similarly other data loaders work, only the class and source type changes.
